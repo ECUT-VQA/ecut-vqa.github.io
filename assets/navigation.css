@@ -1,6 +1,4 @@
-
 /* ECUT-VQA Global Navigation Styles */
-
 .site-header,
 .topbar {
   position: sticky;
@@ -10,8 +8,6 @@
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0 1px 7px rgba(25, 40, 62, 0.03);
 }
-
-/* Shared header container */
 .site-header .header-row,
 .topbar > .container {
   width: 100%;
@@ -24,8 +20,6 @@
   justify-content: space-between;
   gap: 36px;
 }
-
-/* Lab name */
 .site-header .brand,
 .topbar .brand {
   color: #19273e;
@@ -35,8 +29,6 @@
   line-height: 1.15;
   white-space: nowrap;
 }
-
-/* Subtitle */
 .site-header .brand small,
 .topbar .brand span,
 .topbar .brand small {
@@ -47,8 +39,6 @@
   letter-spacing: 1.4px;
   text-transform: uppercase;
 }
-
-/* Navigation */
 .site-header .nav,
 .topbar nav.nav,
 .topbar .navlinks {
@@ -59,7 +49,6 @@
   column-gap: 28px;
   row-gap: 12px;
 }
-
 .site-header .nav a,
 .topbar nav.nav a,
 .topbar .navlinks a {
@@ -71,8 +60,6 @@
   white-space: nowrap;
   text-decoration: none;
 }
-
-/* Active menu */
 .site-header .nav a:hover,
 .site-header .nav a.active,
 .topbar nav.nav a:hover,
@@ -81,7 +68,6 @@
 .topbar .navlinks a.active {
   color: #04788d;
 }
-
 .site-header .nav a.active::after,
 .topbar nav.nav a.current::after,
 .topbar .navlinks a.active::after {
@@ -93,8 +79,6 @@
   height: 2px;
   background: #04788d;
 }
-
-/* Tablet */
 @media (max-width: 1050px) {
   .site-header .header-row,
   .topbar > .container {
@@ -103,7 +87,6 @@
     padding-bottom: 14px;
     gap: 16px;
   }
-
   .site-header .nav,
   .topbar nav.nav,
   .topbar .navlinks {
@@ -111,39 +94,86 @@
     column-gap: 22px;
   }
 }
-
-/* Mobile */
+/* Mobile: compact brand row + a single horizontally scrollable navigation row. */
 @media (max-width: 760px) {
   .site-header .header-row,
   .topbar > .container {
+    width: 100%;
+    min-height: 0;
     flex-direction: column;
     align-items: flex-start;
-    padding: 14px 20px;
-    gap: 12px;
+    justify-content: center;
+    padding: 12px 18px 7px;
+    gap: 7px;
   }
-
   .site-header .brand,
   .topbar .brand {
-    font-size: 25px;
+    font-size: 24px;
+    line-height: 1.1;
   }
-
+  .site-header .brand small,
+  .topbar .brand span,
+  .topbar .brand small {
+    margin-top: 3px;
+    font-size: 9px;
+    letter-spacing: 1.15px;
+  }
   .site-header .nav,
   .topbar nav.nav,
   .topbar .navlinks {
+    width: 100%;
+    max-width: 100%;
     justify-content: flex-start;
-    column-gap: 16px;
-    row-gap: 10px;
+    flex-wrap: nowrap;
+    column-gap: 18px;
+    row-gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 1px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
   }
-
+  .site-header .nav::-webkit-scrollbar,
+  .topbar nav.nav::-webkit-scrollbar,
+  .topbar .navlinks::-webkit-scrollbar {
+    display: none;
+  }
   .site-header .nav a,
   .topbar nav.nav a,
   .topbar .navlinks a {
-    font-size: 14px;
+    flex: 0 0 auto;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 2px 0;
+    scroll-snap-align: start;
   }
-
   .site-header .nav a.active::after,
   .topbar nav.nav a.current::after,
   .topbar .navlinks a.active::after {
-    display: none;
+    display: block;
+    bottom: -5px;
+    height: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .site-header .header-row,
+  .topbar > .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .site-header .brand,
+  .topbar .brand {
+    font-size: 22px;
+  }
+  .site-header .nav,
+  .topbar nav.nav,
+  .topbar .navlinks {
+    column-gap: 15px;
+  }
+  .site-header .nav a,
+  .topbar nav.nav a,
+  .topbar .navlinks a {
+    font-size: 12.5px;
   }
 }
