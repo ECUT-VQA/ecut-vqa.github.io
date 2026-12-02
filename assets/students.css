@@ -46,3 +46,6 @@
   .section{padding:17px 17px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Li Xianing portrait: preserve the full hairstyle in the square/circular crop. */
+.li-xianing-portrait{object-position:center top!important;}
